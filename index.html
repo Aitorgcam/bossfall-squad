@@ -93,9 +93,36 @@
   .reset{margin-top:16px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 18px;font-weight:600}
   .reset:hover{color:var(--ink);border-color:var(--muted)}
 
+  /* ---------- BOOSTS ---------- */
+  .boost-panel{margin-top:18px;background:rgba(46,230,200,.07);border:1px solid rgba(46,230,200,.45);border-radius:16px;padding:16px}
+  .boost-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .boost-head h4{margin:0;font-family:"Bricolage Grotesque";font-size:1.12rem}
+  .boost-pool{font-size:1.05rem;letter-spacing:3px}
+  .boost-pool .spent{opacity:.25;filter:grayscale(1)}
+  .boost-hint{color:var(--muted);font-size:.88rem;margin:8px 0 12px}
+  .boost-types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:560px){.boost-types{grid-template-columns:1fr}}
+  .boost-type{background:#0e1434;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:10px 12px;text-align:left;font-size:.88rem}
+  .boost-type b{display:block;font-size:.95rem}
+  .boost-type span{color:var(--muted);font-size:.8rem}
+  .boost-type[aria-pressed="true"]{border-color:var(--teal);background:rgba(46,230,200,.14)}
+  .boost-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.88rem}
+  .boost-row>span{color:var(--muted);font-weight:700;min-width:76px}
+  .boost-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .bchip{background:#0e1434;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem}
+  .bchip[aria-pressed="true"]{background:var(--teal);color:#04231c;border-color:var(--teal)}
+  .bchip:disabled{opacity:.38;cursor:default}
+  .hero-btn .boosttag{display:block;margin-top:6px;font-size:.8rem;color:var(--teal);font-weight:700}
+  .pips i.extra{border-color:var(--teal);border-radius:3px}
+  .pips i.extra.used{background:var(--teal)}
+  .chat{display:grid;gap:8px}
+  .bubble{background:#0e1434;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.92rem;margin-right:36px}
+  .bubble.me{margin-right:0;margin-left:36px;border-color:rgba(46,230,200,.5)}
+  .bubble .when{color:var(--muted);font-family:"JetBrains Mono";font-size:.75rem;margin-left:6px}
+  @media(max-width:480px){.bubble{margin-right:16px}.bubble.me{margin-left:16px}}
+
   /* ---------- BUCLE DIARIO ---------- */
-  .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  @media(max-width:820px){.loop{grid-template-columns:1fr 1fr}}
+  .loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}
   @media(max-width:480px){.loop{grid-template-columns:1fr}}
   .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
   .step .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:2.2rem;color:transparent;-webkit-text-stroke:1.5px var(--amber);line-height:1}
@@ -151,8 +178,8 @@
   .aff b{color:var(--amber)}
 
   /* ---------- SIMULADOR ---------- */
-  .sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:820px){.sim{grid-template-columns:1fr}}
+  .sim,.boost-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.sim,.boost-grid{grid-template-columns:1fr}}
   .presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
   .preset{background:#0e1434;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9rem}
   .preset:hover{border-color:var(--teal)}
@@ -188,11 +215,12 @@
     <div class="wrap">
       <span class="kicker">Idea de juego · Diseño en curso</span>
       <h1>Cinco amigos. Tres intentos al día. <em>Un Boss</em> a final de mes.</h1>
-      <p class="lead">Raid diario asíncrono para móvil: cada día aparece un enemigo con una barra de vida común. Nadie tiene que coincidir a la misma hora — cada uno entra cuando puede y debilita al enemigo en intentos de 30 a 60 segundos —si le eliminan antes, el intento termina—. Hay 2 intentos gratis y un tercero viendo un anuncio, y solo cuenta el mejor intento de cada uno. El grupo gana o pierde junto.</p>
+      <p class="lead">Raid diario asíncrono para móvil: cada día aparece un enemigo con una barra de vida común. Nadie tiene que coincidir a la misma hora — cada uno entra cuando puede y debilita al enemigo en intentos de 30 a 60 segundos —si le eliminan antes, el intento termina—. Hay 2 intentos gratis y un tercero viendo un anuncio, y solo cuenta el mejor intento de cada uno. Y cada día el grupo reparte <b>3 acciones de apoyo</b> para dar boost a un compañero. El grupo gana o pierde junto.</p>
       <div class="chips">
         <div class="chip"><b>5</b><span>amigos por grupo</span></div>
         <div class="chip"><b>30–60 s</b><span>por intento, según habilidad</span></div>
         <div class="chip"><b>2 + 1</b><span>intentos: 2 gratis, 1 con anuncio</span></div>
+        <div class="chip"><b>3 🤝</b><span>acciones de apoyo del grupo al día</span></div>
         <div class="chip"><b>4 sem.</b><span>por temporada</span></div>
         <div class="chip"><b>1 Boss</b><span>en la última semana</span></div>
       </div>
@@ -207,7 +235,7 @@
     <div class="sec-head">
       <span class="tag">Pruébalo</span>
       <h2>Así se siente un día de raid</h2>
-      <p>El enemigo de hoy tiene la vida en común. Pulsa en cada amigo para simular sus intentos: cada uno dura entre 30 y 60 segundos según su habilidad, y si cae eliminado, acaba antes. Hay <b>2 intentos gratis y un tercero con anuncio</b>; a la barra común solo se resta el <b>mejor intento</b> de cada uno, nunca la suma. Hacen falta casi todos para tumbarlo antes de medianoche.</p>
+      <p>El enemigo de hoy tiene la vida en común. Pulsa en cada amigo para simular sus intentos: cada uno dura entre 30 y 60 segundos según su habilidad, y si cae eliminado, acaba antes. Hay <b>2 intentos gratis y un tercero con anuncio</b>; a la barra común solo se resta el <b>mejor intento</b> de cada uno, nunca la suma. Antes de que juegue cada uno, repartid las <b>3 acciones de apoyo</b> del grupo: escudo, potencia o intento extra para un compañero — nunca para uno mismo, y máximo un boost recibido por jugador y día. Hacen falta casi todos, y bien boosteados, para tumbarlo antes de medianoche.</p>
     </div>
     <div class="demo">
       <div class="card">
@@ -219,7 +247,21 @@
           <span class="weak">Debilidad: puntería 🎯</span>
         </div>
         <div class="hpbar" role="img" aria-label="Barra de vida del enemigo"><div class="hpfill" id="hpfill"></div></div>
-        <div class="hpnums"><span>Vida restante <b class="mono" id="hpnum">1000 / 1000</b></span><span id="hpct" class="mono">100 %</span></div>
+        <div class="hpnums"><span>Vida restante <b class="mono" id="hpnum">1200 / 1200</b></span><span id="hpct" class="mono">100 %</span></div>
+        <div class="boost-panel">
+          <div class="boost-head">
+            <h4>🤝 Acciones de apoyo del grupo</h4>
+            <span class="boost-pool" id="boostPool" aria-label="Acciones de apoyo restantes hoy"></span>
+          </div>
+          <p class="boost-hint" id="boostHint" aria-live="polite"></p>
+          <div class="boost-types" role="group" aria-label="Tipo de boost">
+            <button class="boost-type" type="button" data-boost="escudo" aria-pressed="false"><b>🛡️ Escudo</b><span>Aguanta +15 s en su próximo intento</span></button>
+            <button class="boost-type" type="button" data-boost="potencia" aria-pressed="true"><b>⚡ Potencia</b><span>Daño ×1,5 en su próximo intento</span></button>
+            <button class="boost-type" type="button" data-boost="intento" aria-pressed="false"><b>🎟️ Intento extra</b><span>Un intento más, sin ver anuncio</span></button>
+          </div>
+          <div class="boost-row"><span>Lo da:</span><div class="boost-chips" id="boostGivers"></div></div>
+          <div class="boost-row"><span>Lo recibe:</span><div class="boost-chips" id="boostReceivers"></div></div>
+        </div>
         <div class="party" id="party"></div>
         <div class="rewards" id="rewards">
           <h4>🏆 ¡Enemigo derrotado! Recompensas según el mejor intento de cada uno</h4>
@@ -234,7 +276,7 @@
       <div>
         <div class="notif">
           <span class="bell" aria-hidden="true">🔔</span>
-          <div><b id="notifTitle">Ha aparecido el enemigo de hoy</b><span id="notifBody">Tienes hasta medianoche: 2 intentos gratis y uno más con anuncio. Cuenta tu mejor intento.</span></div>
+          <div><b id="notifTitle">Ha aparecido el enemigo de hoy</b><span id="notifBody">Tienes hasta medianoche: 2 intentos gratis, uno más con anuncio y 3 acciones de apoyo del grupo para repartir. Cuenta tu mejor intento.</span></div>
         </div>
         <div class="card" style="padding:18px">
           <h3 style="font-size:1.1rem;margin-bottom:12px">Actividad del grupo</h3>
@@ -252,9 +294,46 @@
     </div>
     <div class="loop">
       <div class="step"><div class="n">1</div><h3>Aparece el enemigo</h3><p>Cada mañana, un enemigo nuevo con vida común y una debilidad del día que rota el tipo de minijuego.</p></div>
-      <div class="step"><div class="n">2</div><h3>Cada uno, cuando puede</h3><p>Intentos de 30 a 60 segundos de acción y minijuegos: si te eliminan antes, el intento termina. Tienes 2 gratis y un tercero con anuncio, y solo tu mejor intento se resta de la barra compartida.</p></div>
-      <div class="step"><div class="n">3</div><h3>Recompensa por daño</h3><p>Si cae antes de medianoche, bonus para todo el grupo. Cada uno cobra según lo que aportó…</p></div>
-      <div class="step"><div class="n">4</div><h3>…y empujón al rezagado</h3><p>El que va peor recibe un cofre de recuperación o daño ×2 mañana. Nadie se descuelga del grupo.</p></div>
+      <div class="step"><div class="n">2</div><h3>Repartid los boosts</h3><p>El grupo recibe 3 acciones de apoyo para dar boost a un compañero: escudo, potencia o intento extra. Quien entra pronto deja el suyo puesto para quien entra de noche.</p></div>
+      <div class="step"><div class="n">3</div><h3>Cada uno, cuando puede</h3><p>Intentos de 30 a 60 segundos de acción y minijuegos: si te eliminan antes, el intento termina. Tienes 2 gratis y un tercero con anuncio, y solo tu mejor intento se resta de la barra compartida.</p></div>
+      <div class="step"><div class="n">4</div><h3>Recompensa por daño</h3><p>Si cae antes de medianoche, bonus para todo el grupo. Cada uno cobra según lo que aportó…</p></div>
+      <div class="step"><div class="n">5</div><h3>…y empujón al rezagado</h3><p>El que va peor recibe un cofre de recuperación o daño ×2 mañana. Nadie se descuelga del grupo.</p></div>
+    </div>
+  </section>
+
+  <!-- ACCIONES DE APOYO -->
+  <section id="apoyos">
+    <div class="sec-head">
+      <span class="tag">Acciones de apoyo</span>
+      <h2>Tres boosts al día, y hay que repartirlos</h2>
+      <p>Cada mañana el grupo —no cada jugador— recibe <b>3 acciones de apoyo</b> para dar boost a un compañero. Como no hay para los cinco, repartirlas es una decisión diaria: ¿se lo damos al que ayer no pudo jugar, al que hoy tiene la debilidad a favor, o lo guardamos en reserva para la semana del Boss? Ayudar deja de ser un bonus automático y se convierte en estrategia hablada.</p>
+    </div>
+    <div class="grid5" style="margin-bottom:18px">
+      <div class="mini"><span class="ico">🛡️</span><h3>Escudo</h3><p>Aguanta +15 segundos en su próximo intento: más tiempo pegando antes de caer eliminado, y más daño total.</p><div class="who">Ideal para: el que cae pronto en la esquiva</div></div>
+      <div class="mini"><span class="ico">⚡</span><h3>Potencia</h3><p>Daño ×1,5 en su próximo intento. El boost de rematar: se lo das a quien entra de noche con el enemigo ya tocado.</p><div class="who">Ideal para: el rezagado o el que remata</div></div>
+      <div class="mini"><span class="ico">🎟️</span><h3>Intento extra</h3><p>Un intento más sin ver anuncio. Sigue contando solo el mejor intento, así que es una segunda oportunidad, no daño comprado.</p><div class="who">Ideal para: el que falló sus dos gratis</div></div>
+    </div>
+    <div class="boost-grid">
+      <div class="card">
+        <h3 style="font-size:1.2rem;margin-bottom:12px">Las reglas del reparto</h3>
+        <ul class="synergy">
+          <li>🚫 <b>Nada de auto-boost:</b> siempre se lo das a otro jugador. Ayudar es, por definición, cosa de grupo.</li>
+          <li>☝️ <b>Máximo un boost recibido por jugador y día:</b> se reparte entre varios y nadie se convierte en el favorito permanente.</li>
+          <li>🌅 <b>3 acciones cada mañana para todo el grupo,</b> no por jugador. Quien entra primero puede dejar su boost puesto para el que entra por la noche.</li>
+          <li>🏦 <b>Las que sobren pasan a reserva, hasta 5 guardadas.</b> Ahorrar entre semana para soltarlas en las fases clave del Boss es una decisión del grupo — y una discusión.</li>
+          <li>🌙 <b>El boost puesto vale para ese día:</b> si el compañero no entra antes de medianoche, se pierde. ¿Se lo das al seguro o al que lo necesita?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.2rem;margin-bottom:12px">La conversación que genera</h3>
+        <div class="chat">
+          <div class="bubble"><b style="color:var(--coral)">Nora</b><span class="when">09:12</span><br>Ya he entrado. Te dejo la Potencia a ti, Sara, que hoy entras a las 21:00 y ayer fuiste la que menos pegó 🤝</div>
+          <div class="bubble"><b style="color:var(--amber)">Leo</b><span class="when">13:05</span><br>Yo no gasto la mía: que pase a reserva. El miércoles es fase de ritmo del Boss y Hugo va a necesitar el Escudo.</div>
+          <div class="bubble me"><b style="color:var(--teal)">Tú</b><span class="when">18:42</span><br>Vale, pues la última me la doy a mí en un intento extra… ah, no, que no puedo boostearme 😅 ¿Alguien me lo da?</div>
+          <div class="bubble"><b style="color:var(--violet)">Hugo</b><span class="when">19:05</span><br>Te lo doy yo ahora mismo. Tú rematas esta noche, que el gólem está al 18 %.</div>
+        </div>
+        <p class="note">Ese chat es el juego tanto como los minijuegos: cada boost es un favor que se pide, se devuelve y se recuerda.</p>
+      </div>
     </div>
   </section>
 
@@ -351,6 +430,7 @@
         <li><b>Asíncrono siempre.</b> Si hay que coincidir en hora, el grupo se rompe. Un intento de 30 segundos ya cuenta.</li>
         <li><b>El anuncio no compra daño.</b> Solo da un tercer intento; cuenta el mejor de los tres y nunca se suman, así que quien no ve anuncios no queda fuera del grupo.</li>
         <li><b>Nadie se descuelga.</b> Bonus al que va peor y roles que ayudan al rezagado: el bardo potencia al que menos daño lleva, el tanque protege al más débil.</li>
+        <li><b>Ayudar es una decisión, no un botón.</b> 3 acciones de apoyo al día para todo el grupo, sin auto-boost y máximo una recibida por jugador: repartirlas —o guardarlas en reserva para el Boss— se habla cada día.</li>
         <li><b>Conversación fuera del juego.</b> Clases, afinidades y niveles se debaten en el chat del grupo. Ahí vive el gancho.</li>
         <li><b>Notificación con contexto.</b> «Tu grupo ha dejado al enemigo al 12 %. Te toca rematarlo» vale más que un «¡vuelve!» genérico.</li>
       </ul>
@@ -358,6 +438,7 @@
         <li><b>¿Duración exacta?</b> Temporada de 4 semanas como base; ¿eventos cortos de 1 semana entre temporadas?</li>
         <li><b>¿Qué pasa si un día no cae?</b> ¿El enemigo escapa sin recompensa, o se queda debilitado al día siguiente?</li>
         <li><b>¿Grupos de otro tamaño?</b> Pensado para 5; ¿escala a 3 o a 10 amigos?</li>
+        <li><b>¿Cuántas acciones de apoyo?</b> 3 al día para 5 jugadores obliga a elegir; ¿la reserva máxima de 5 es suficiente para la semana del Boss, o debería caducar todo a medianoche para forzar el uso diario?</li>
         <li><b>¿Monetización?</b> El tercer intento con anuncio ya está decidido; queda por ver si hay cosméticos, pase de temporada o quitar los anuncios pagando, sin tocar el equilibrio del grupo.</li>
       </ul>
     </div>
@@ -373,7 +454,13 @@
   var $ = function(id){ return document.getElementById(id); };
 
   /* ============ DEMO DEL DÍA ============ */
-  var MAXHP = 1000;
+  var MAXHP = 1200;
+  var BOOST_POOL = 3;
+  var BOOSTS = {
+    escudo:   {icon:"🛡️", name:"Escudo",        mult:1.25, desc:"aguanta +15 s en su próximo intento"},
+    potencia: {icon:"⚡", name:"Potencia",      mult:1.5,  desc:"daño ×1,5 en su próximo intento"},
+    intento:  {icon:"🎟️", name:"Intento extra", mult:1,    desc:"un intento más, sin ver anuncio"}
+  };
   var heroes = [
     {name:"Tú",   cls:"Arquero",   color:"#2ee6c8", dmg:215, hora:"18:42", act:"🎯 Tiro de puntería",  log:"acierta en el punto débil"},
     {name:"Nora", cls:"Maga",      color:"#ff6b57", dmg:265, hora:"09:12", act:"🔥 Bola de fuego",     log:"quema la coraza del gólem"},
@@ -381,38 +468,117 @@
     {name:"Sara", cls:"Sanadora",  color:"#ff7ac3", dmg:125, hora:"21:17", act:"✨ Luz sagrada",       log:"cura al grupo y daña un poco"},
     {name:"Hugo", cls:"Bardo",     color:"#9b7bff", dmg:165, hora:"16:30", act:"🥁 Solo de laúd",      log:"potencia al que va peor"}
   ];
-  var hp, attempts, best, dayOver;
+  var hp, attempts, best, dayOver, usedAd, boosts, boostPool;
+  var selBoost = "potencia", selGiver = 0;
   var partyEl = $("party"), logEl = $("log");
 
   function anyAttempt(){ return attempts.some(function(a){ return a > 0; }); }
-  function pips(used){
+  function maxAttempts(i){ return 3 + (boosts[i] && boosts[i].type === "intento" ? 1 : 0); }
+  function nextKind(i){
+    if (attempts[i] >= maxAttempts(i)) return null;
+    if (attempts[i] < 2) return "gratis";
+    if (!usedAd[i] && boosts[i] && boosts[i].type === "intento" && attempts[i] === 2) return "gratis por boost 🤝";
+    if (!usedAd[i]) return "con anuncio 📺";
+    return "gratis por boost 🤝";
+  }
+  function pips(i){
+    var total = maxAttempts(i), used = attempts[i];
+    var adIdx = (boosts[i] && boosts[i].type === "intento" && !usedAd[i] && used <= 2) ? 3 : 2;
+    var extraIdx = total > 3 ? (adIdx === 3 ? 2 : 3) : -1;
     var out = '<span class="pips" aria-hidden="true">';
-    for (var k = 0; k < 3; k++){
-      out += '<i class="' + (k === 2 ? "ad " : "") + (k < used ? "used" : "") + '"></i>';
+    for (var k = 0; k < total; k++){
+      out += '<i class="' + (k === adIdx ? "ad " : "") + (k === extraIdx ? "extra " : "") + (k < used ? "used" : "") + '"></i>';
     }
     return out + "</span>";
+  }
+  function boostTag(i){
+    if (!boosts[i]) return "";
+    var b = boosts[i], meta = BOOSTS[b.type];
+    var state = b.type === "intento" ? "un intento más sin anuncio"
+      : b.pending ? "en su próximo intento" : "ya usado";
+    return '<span class="boosttag">🤝 '+meta.icon+' '+meta.name+' de '+heroes[b.from].name+' · '+state+'</span>';
   }
   function renderParty(){
     partyEl.innerHTML = "";
     heroes.forEach(function(h,i){
-      var used = attempts[i];
+      var used = attempts[i], total = maxAttempts(i);
       var b = document.createElement("button");
-      b.type = "button"; b.className = "hero-btn" + (used >= 3 ? " done" : "");
-      b.disabled = used >= 3 || hp <= 0 || dayOver;
-      var status;
-      if (used === 0) status = "Intento 1 de 3 · gratis";
-      else if (used === 1) status = "Mejor: " + best[i] + " · intento 2 de 3, gratis";
-      else if (used === 2) status = "Mejor: " + best[i] + " · intento 3 de 3 con anuncio 📺";
-      else status = "✓ Cuenta su mejor intento: " + best[i];
+      b.type = "button"; b.className = "hero-btn" + (used >= total ? " done" : "");
+      b.disabled = used >= total || hp <= 0 || dayOver;
+      var status = used >= total
+        ? "✓ Cuenta su mejor intento: " + best[i]
+        : (used > 0 ? "Mejor: " + best[i] + " · " : "") + "intento " + (used+1) + " de " + total + " · " + nextKind(i);
+      var preview = Math.round(h.dmg * (boosts[i] && boosts[i].pending ? BOOSTS[boosts[i].type].mult : 1));
       b.innerHTML = '<span class="who"><span><span class="dot" style="background:'+h.color+'"></span> '+h.name+'</span><span class="mono" style="color:var(--muted);font-size:.8rem">'+(used>0?h.hora:"")+'</span></span>'
-        + '<span class="cls">'+h.cls+'</span>' + pips(used)
-        + '<span class="act" style="display:block">'+(used < 3 ? h.act+" · ~"+h.dmg+" daño" : "Sin intentos")+'</span>'
-        + '<span class="best">'+status+'</span>';
+        + '<span class="cls">'+h.cls+'</span>' + pips(i)
+        + '<span class="act" style="display:block">'+(used < total ? h.act+" · ~"+preview+" daño" : "Sin intentos")+'</span>'
+        + '<span class="best">'+status+'</span>' + boostTag(i);
       b.addEventListener("click", function(){ attack(i); });
       partyEl.appendChild(b);
     });
     $("finishDay").disabled = dayOver || hp <= 0 || !anyAttempt();
+    renderBoosts();
   }
+  function boostBlockReason(i){
+    if (dayOver || hp <= 0) return "El día ha terminado";
+    if (boostPool <= 0) return "Sin acciones de apoyo hoy";
+    if (i === selGiver) return "No puedes darte boost a ti mismo";
+    if (boosts[i]) return "Ya ha recibido un boost hoy";
+    if (selBoost !== "intento" && attempts[i] >= maxAttempts(i)) return "Sin intentos: solo le sirve el intento extra";
+    return null;
+  }
+  function renderBoosts(){
+    var pool = "";
+    for (var k = 0; k < BOOST_POOL; k++){
+      pool += k < boostPool ? "🤝" : '<span class="spent">🤝</span>';
+    }
+    $("boostPool").innerHTML = pool;
+    $("boostHint").textContent =
+      dayOver || hp <= 0 ? "El día ha terminado: mañana el grupo recibe 3 acciones nuevas."
+      : boostPool <= 0 ? "Las 3 acciones de hoy están repartidas. Las que sobren otro día pasan a la reserva (máx. 5) para la semana del Boss."
+      : "Quedan " + boostPool + " de " + BOOST_POOL + ". Elige tipo, quién lo da y quién lo recibe: no vale boostearse a uno mismo y cada jugador solo puede recibir uno al día.";
+    Array.prototype.forEach.call(document.querySelectorAll(".boost-type"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-boost") === selBoost ? "true" : "false");
+      btn.disabled = dayOver || hp <= 0 || boostPool <= 0;
+    });
+    var givers = $("boostGivers"); givers.innerHTML = "";
+    heroes.forEach(function(h,i){
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "bchip"; c.textContent = h.name;
+      c.setAttribute("aria-pressed", i === selGiver ? "true" : "false");
+      c.disabled = dayOver || hp <= 0 || boostPool <= 0;
+      c.addEventListener("click", function(){ selGiver = i; renderBoosts(); });
+      givers.appendChild(c);
+    });
+    var receivers = $("boostReceivers"); receivers.innerHTML = "";
+    heroes.forEach(function(h,i){
+      var reason = boostBlockReason(i);
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "bchip";
+      c.textContent = (boosts[i] ? "🤝 " : "") + h.name;
+      c.disabled = !!reason;
+      if (reason) c.title = reason;
+      c.addEventListener("click", function(){ giveBoost(i); });
+      receivers.appendChild(c);
+    });
+  }
+  function giveBoost(i){
+    if (boostBlockReason(i)) return;
+    var meta = BOOSTS[selBoost];
+    boostPool--;
+    boosts[i] = {type: selBoost, from: selGiver, pending: selBoost !== "intento"};
+    var empty = logEl.querySelector(".empty"); if (empty) empty.remove();
+    var li = document.createElement("li");
+    li.innerHTML = "<span>🤝 <b>"+heroes[selGiver].name+"</b> da "+meta.icon+" <b>"+meta.name+"</b> a <b>"+heroes[i].name+"</b>: "+meta.desc+"</span>"
+      + "<span class='t'>"+heroes[selGiver].hora+"</span>";
+    logEl.insertBefore(li, logEl.firstChild);
+    $("notifTitle").textContent = "🤝 " + heroes[selGiver].name + " ha boosteado a " + heroes[i].name;
+    $("notifBody").textContent = meta.icon + " " + meta.name + ": " + meta.desc + ". Quedan " + boostPool + " acciones de apoyo hoy.";
+    renderParty();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".boost-type"), function(btn){
+    btn.addEventListener("click", function(){ selBoost = btn.getAttribute("data-boost"); renderBoosts(); });
+  });
   function renderHp(){
     var pct = Math.max(0, Math.round(hp/MAXHP*100));
     $("hpfill").style.width = pct + "%";
@@ -420,10 +586,10 @@
     $("hpct").textContent = pct + " %";
     if (hp <= 0){
       $("notifTitle").textContent = "🏆 ¡El grupo lo ha derrotado!";
-      $("notifBody").textContent = "Bonus de grupo desbloqueado. Mañana, enemigo nuevo y 2 intentos gratis para cada uno.";
+      $("notifBody").textContent = "Bonus de grupo desbloqueado. Mañana, enemigo nuevo, 2 intentos gratis para cada uno y 3 acciones de apoyo nuevas para el grupo.";
     } else if (dayOver){
       $("notifTitle").textContent = "🌙 El enemigo ha escapado";
-      $("notifBody").textContent = "Sin bonus hoy. Mañana habrá enemigo nuevo y 2 intentos gratis para cada uno.";
+      $("notifBody").textContent = "Sin bonus hoy. Mañana habrá enemigo nuevo, 2 intentos gratis para cada uno y 3 acciones de apoyo nuevas.";
     } else if (pct <= 30 && anyAttempt()){
       $("notifTitle").textContent = "🔥 ¡Está al " + pct + " %!";
       $("notifBody").textContent = "Tu grupo casi lo tiene. Que alguien use su mejor intento… o el del anuncio, para rematarlo.";
@@ -433,13 +599,19 @@
     }
   }
   function attack(i){
-    if (attempts[i] >= 3 || hp <= 0 || dayOver) return;
+    if (attempts[i] >= maxAttempts(i) || hp <= 0 || dayOver) return;
     var h = heroes[i];
     var n = attempts[i] + 1;
-    var kind = n < 3 ? "gratis" : "con anuncio 📺";
+    var kind = nextKind(i);
+    if (kind.indexOf("anuncio") !== -1) usedAd[i] = true;
+    var b = boosts[i];
+    var boosted = !!(b && b.pending);
+    var mult = boosted ? BOOSTS[b.type].mult : 1;
     var crit = Math.random() < 0.22;
-    var dmg = Math.round(h.dmg * (0.9 + Math.random()*0.25) * (crit ? 1.5 : 1));
-    var secs = Math.max(30, Math.min(60, Math.round(30 + (dmg/h.dmg - 0.9) * 45)));
+    var dmg = Math.round(h.dmg * (0.9 + Math.random()*0.25) * (crit ? 1.5 : 1) * mult);
+    var secs = Math.max(30, Math.min(60, Math.round(30 + (dmg/(h.dmg*mult) - 0.9) * 45)));
+    if (boosted && b.type === "escudo") secs = Math.min(75, secs + 15);
+    if (boosted) b.pending = false;
     var prevBest = best[i];
     var improved = dmg > prevBest;
     attempts[i] = n;
@@ -448,7 +620,9 @@
     var empty = logEl.querySelector(".empty"); if (empty) empty.remove();
     var li = document.createElement("li");
     li.innerHTML = "<span><b>"+h.name+"</b> ("+h.cls+") · intento "+n+" "+kind+": "+h.log+", "
-      + (secs >= 60 ? "sobrevive los 60 s" : "cae a los "+secs+" s")
+      + (boosted && b.type === "escudo" ? "aguanta "+secs+" s con el escudo 🤝"
+        : secs >= 60 ? "sobrevive los 60 s" : "cae a los "+secs+" s")
+      + (boosted && b.type !== "escudo" ? " · 🤝 "+BOOSTS[b.type].icon+" "+BOOSTS[b.type].name+" de "+heroes[b.from].name : "")
       + (crit ? " · <b style='color:var(--amber)'>¡CRÍTICO!</b>" : "")
       + (improved ? " · ★ nuevo mejor intento" : " · no supera su mejor ("+prevBest+"), se queda el anterior")
       + "</span>"
@@ -456,7 +630,7 @@
     logEl.insertBefore(li, logEl.firstChild);
     renderParty(); renderHp();
     if (hp <= 0) showRewards();
-    else if (attempts.every(function(a){ return a >= 3; })) finishDay();
+    else if (attempts.every(function(a,idx){ return a >= maxAttempts(idx); })) finishDay();
   }
   function showRewards(){
     var total = best.reduce(function(a,b){return a+b;},0);
@@ -475,7 +649,9 @@
     dayOver = true;
     var empty = logEl.querySelector(".empty"); if (empty) empty.remove();
     var li = document.createElement("li");
-    li.innerHTML = "<span>🌙 Medianoche: el enemigo escapa con "+hp+" de vida. Sin bonus hoy…</span><span class='t'>00:00</span>";
+    li.innerHTML = "<span>🌙 Medianoche: el enemigo escapa con "+hp+" de vida. Sin bonus hoy…"
+      + (boostPool > 0 ? " Quedan "+boostPool+" acciones de apoyo sin usar: pasan a la reserva para el Boss 🏦" : "")
+      + "</span><span class='t'>00:00</span>";
     logEl.insertBefore(li, logEl.firstChild);
     renderParty(); renderHp();
   }
@@ -483,11 +659,15 @@
     hp = MAXHP;
     attempts = heroes.map(function(){return 0;});
     best = heroes.map(function(){return 0;});
+    usedAd = heroes.map(function(){return false;});
+    boosts = heroes.map(function(){return null;});
+    boostPool = BOOST_POOL;
+    selBoost = "potencia"; selGiver = 0;
     dayOver = false;
     logEl.innerHTML = '<li class="empty">Todavía nadie ha entrado hoy…</li>';
     $("rewards").classList.remove("show");
     $("notifTitle").textContent = "Ha aparecido el enemigo de hoy";
-    $("notifBody").textContent = "Tienes hasta medianoche: 2 intentos gratis y uno más con anuncio. Cuenta tu mejor intento.";
+    $("notifBody").textContent = "Tienes hasta medianoche: 2 intentos gratis, uno más con anuncio y 3 acciones de apoyo del grupo para repartir. Cuenta tu mejor intento.";
     renderParty(); renderHp();
   }
   $("resetDemo").addEventListener("click", resetDemo);
@@ -510,7 +690,7 @@
      days:[["Lun","🛡️","Esquiva"],["Mar","⚡","Reflejos"],["Mié","🎯","Puntería"],["Jue","🧩","Memoria"],["Vie","🥁","Ritmo"],["Sáb","👹","Mini-jefe"],["Dom","🎁","Cofre semanal"]]},
     {tag:"Semana 4", title:"⚔️ Semana del Boss", hp:100, boss:true,
      short:"Un solo Boss, siete días, fases por minijuego.",
-     desc:"El Boss tiene una vida enorme y cambia de fase cada día: solo recibe daño pleno del minijuego de esa fase. Hace falta que jueguen casi todos, cada día, y cada amigo tiene su jornada de héroe.",
+     desc:"El Boss tiene una vida enorme y cambia de fase cada día: solo recibe daño pleno del minijuego de esa fase. Hace falta que jueguen casi todos, cada día, y cada amigo tiene su jornada de héroe. Es la semana de gastar la reserva de acciones de apoyo guardada durante el mes: ¿Potencia al héroe de cada fase o Escudo a quien peor aguanta?",
      days:[["Lun","⚡","Fase reflejos"],["Mar","🎯","Fase puntería"],["Mié","🥁","Fase ritmo"],["Jue","🛡️","Fase esquiva"],["Vie","🧩","Fase memoria"],["Sáb","🔥","Fase furia: todo"],["Dom","🏆","Remate final"]]}
   ];
   var weeksEl = $("weeks");
