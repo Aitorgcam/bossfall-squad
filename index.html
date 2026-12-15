@@ -415,6 +415,131 @@
   .phone-cap p{color:var(--muted);font-size:.93rem;margin:0}
   @media (prefers-reduced-motion: reduce){.target{animation:none}}
 
+  /* ---------- PROGRESIÓN ---------- */
+  .coins-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.coins-grid{grid-template-columns:1fr}}
+  .coin-card{border-radius:var(--radius);padding:24px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel))}
+  .coin-card.gold{border-color:rgba(255,179,64,.65)}
+  .coin-card.essence{border-color:rgba(155,123,255,.7)}
+  .coin-top{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+  .coin-ico{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:1.9rem}
+  .gold .coin-ico{background:radial-gradient(circle at 35% 30%,#ffe1a1,var(--amber) 62%,#c07f00);box-shadow:0 8px 22px rgba(255,179,64,.35)}
+  .essence .coin-ico{background:radial-gradient(circle at 35% 30%,#d9ccff,var(--violet) 62%,#5b3ec4);box-shadow:0 8px 22px rgba(155,123,255,.35)}
+  .coin-card h3{font-size:1.55rem}
+  .coin-card .for{color:var(--muted);font-size:.92rem}
+  .coin-card .for b{color:var(--ink)}
+  .src-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:.93rem}
+  .src-list li{background:#0e1434;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .never{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:.92rem;font-weight:600}
+  .gold .never{background:rgba(255,179,64,.1);border:1px solid rgba(255,179,64,.55)}
+  .essence .never{background:rgba(155,123,255,.12);border:1px solid rgba(155,123,255,.6)}
+  .real-money{margin-top:18px;display:flex;gap:14px;align-items:center;background:rgba(46,230,200,.08);
+    border:1px solid rgba(46,230,200,.5);border-radius:16px;padding:16px 20px;font-size:.96rem}
+  .real-money .ico{font-size:1.7rem;flex:none}
+  .tree-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .essence-pool{background:rgba(155,123,255,.14);border:1px solid rgba(155,123,255,.65);color:#d9ccff;
+    border-radius:999px;padding:8px 16px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.95rem}
+  .tree{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+  @media(max-width:820px){.tree{grid-template-columns:1fr}}
+  .branch{background:#0e1434;border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px}
+  .branch h4{margin:0 0 4px;font-family:"Bricolage Grotesque";font-size:1.18rem;text-align:center}
+  .branch .bdesc{color:var(--muted);font-size:.85rem;text-align:center;margin:0 0 16px}
+  .branch.precision h4{color:var(--amber)} .branch.speed h4{color:var(--teal)} .branch.support h4{color:var(--pink)}
+  .nodes{display:grid;gap:0;justify-items:center}
+  .node{position:relative;width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:16px;padding:11px 13px;text-align:left;font-size:.9rem}
+  .node b{display:block;font-size:.95rem}
+  .node span{color:var(--muted);font-size:.83rem}
+  .node .cost{position:absolute;top:10px;right:12px;font-family:"JetBrains Mono",monospace;font-size:.8rem;
+    font-weight:700;color:#cdbfff;background:rgba(155,123,255,.16);border:1px solid rgba(155,123,255,.55);
+    border-radius:999px;padding:2px 9px}
+  .node b{padding-right:58px}
+  .node.locked{opacity:.48}
+  .node.unlocked{border-color:var(--violet);background:rgba(155,123,255,.16)}
+  .node.unlocked .cost{background:var(--violet);color:#160b38}
+  .node.capstone{border-style:dashed}
+  .node.capstone.unlocked{border-style:solid;border-color:var(--amber);background:rgba(255,179,64,.14)}
+  .node .cap-tag{display:inline-block;color:var(--amber);font-weight:800;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+  .link{width:3px;height:22px;background:linear-gradient(180deg,var(--line),var(--violet));border-radius:3px}
+  .tree-note{color:var(--muted);font-size:.92rem;margin-top:16px}
+  .tree-note b{color:var(--ink)}
+  .trial-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.trial-flow{grid-template-columns:1fr}}
+  .xp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:900px){.xp-grid{grid-template-columns:1fr}}
+  .xp-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .xp-card .ico{font-size:1.8rem}
+  .xp-card h3{font-size:1.15rem;margin:8px 0 6px}
+  .xp-card>p{color:var(--muted);font-size:.91rem;margin:0 0 12px}
+  .xp-card ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.9rem}
+  .xp-card li{padding-left:22px;position:relative}
+  .xp-card li.pro::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .xp-card li.con::before{content:"✕";position:absolute;left:0;color:var(--coral);font-weight:800}
+  .conflict{margin-top:16px}
+  .conflict .mrow{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:6px}
+  .conflict .mrow span{color:var(--muted)}
+  .conflict .rbar{height:11px}
+  .recommend{margin-top:20px;border:1px solid var(--teal);background:linear-gradient(180deg,rgba(46,230,200,.13),rgba(46,230,200,.05));
+    border-radius:var(--radius);padding:24px}
+  .recommend .rec-tag{display:inline-block;background:var(--teal);color:#04231c;font-weight:800;font-size:.78rem;
+    letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(-1deg)}
+  .recommend h3{font-size:1.5rem;margin:12px 0 8px}
+  .recommend>p{color:#d7f7ef;max-width:72ch;margin:0 0 16px}
+  .rec-parts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.rec-parts{grid-template-columns:1fr}}
+  .rec-part{background:rgba(10,14,36,.55);border:1px solid rgba(46,230,200,.4);border-radius:16px;padding:15px 17px;font-size:.94rem}
+  .rec-part b{display:block;margin-bottom:4px}
+  .rec-part span{color:var(--muted)}
+  .open-badge{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:rgba(255,179,64,.1);
+    border:1px dashed rgba(255,179,64,.7);border-radius:16px;padding:15px 18px;font-size:.95rem}
+  .open-badge .ico{font-size:1.4rem;flex:none}
+
+  /* ---------- PROGRESIÓN: TEMPORADAS Y CAPÍTULOS ---------- */
+  .chapter-line{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+  @media(max-width:900px){.chapter-line{grid-template-columns:1fr}}
+  .chapter{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+  .chapter.now{border-color:var(--amber)}
+  .chapter .chap-tag{font-size:.75rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .chapter.now .chap-tag{color:var(--amber)}
+  .chapter h3{font-size:1.3rem;margin:5px 0 6px}
+  .chapter p{color:var(--muted);font-size:.91rem;margin:0 0 14px}
+  .season-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .season-chips span{background:#0e1434;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:700}
+  .season-chips span.done{border-color:rgba(46,230,200,.6);color:var(--teal)}
+  .season-chips span.current{background:var(--amber);border-color:var(--amber);color:#231300}
+  .chapter .unlocks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.9rem}
+  .chapter .unlocks li{padding-left:22px;position:relative}
+  .chapter .unlocks li::before{content:"🔓";position:absolute;left:0;font-size:.82rem}
+  @media(min-width:901px){
+    .chapter:not(:last-child)::after{content:"➜";position:absolute;right:-19px;top:50%;transform:translateY(-50%);
+      color:var(--teal);font-weight:800;font-size:1.05rem;z-index:2}
+  }
+  .keep-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.keep-grid{grid-template-columns:1fr}}
+  .keep-card{border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel))}
+  .keep-card.keep{border-color:rgba(126,231,135,.55)}
+  .keep-card.reset{border-color:rgba(255,179,64,.6)}
+  .keep-card h3{font-size:1.3rem;margin-bottom:4px}
+  .keep-card .sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .keep-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.94rem}
+  .keep-list li{background:#0e1434;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+  .keep-list li span{color:var(--muted);display:block;font-size:.87rem;margin-top:2px}
+  .fit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:900px){.fit-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.fit-grid{grid-template-columns:1fr}}
+  .fit{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .fit .ico{font-size:1.7rem}
+  .fit h3{font-size:1.08rem;margin:7px 0 3px}
+  .fit .scope{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .fit p{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+  .fit .scope-bar{height:9px;border-radius:999px;background:#0a0e24;margin-top:12px;overflow:hidden}
+  .fit .scope-bar i{display:block;height:100%;border-radius:999px}
+  .return-card{display:flex;gap:16px;align-items:flex-start;background:rgba(255,122,195,.09);
+    border:1px solid rgba(255,122,195,.55);border-radius:var(--radius);padding:22px}
+  .return-card .ico{font-size:2rem;flex:none}
+  .return-card h3{font-size:1.3rem;margin-bottom:6px}
+  .return-card p{color:#e9dff0;margin:0;max-width:72ch}
+
   /* ---------- NAVEGACIÓN POR PÁGINAS ---------- */
   .topnav{position:sticky;top:0;z-index:50;background:rgba(10,14,36,.92);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
@@ -447,7 +572,7 @@
 </style>
 </head>
 <body>
-<nav class="topnav" aria-label="Páginas del diseño"><div class="wrap nav-inner"><button class="nav-btn" type="button" data-goto="inicio" aria-current="page">🏠 Inicio</button><button class="nav-btn" type="button" data-goto="demo">🎮 Demo del día</button><button class="nav-btn" type="button" data-goto="pantallas">📱 Pantallas</button><button class="nav-btn" type="button" data-goto="temporada">👹 Temporada y Boss</button><button class="nav-btn" type="button" data-goto="clases">🛡️ Clases</button><button class="nav-btn" type="button" data-goto="tematicas">🌍 Temáticas</button><button class="nav-btn" type="button" data-goto="grupos">👥 Grupos 2–8</button><button class="nav-btn" type="button" data-goto="dificultad">⚖️ Dificultad</button><button class="nav-btn" type="button" data-goto="reglas">📜 Reglas</button></div></nav>
+<nav class="topnav" aria-label="Páginas del diseño"><div class="wrap nav-inner"><button class="nav-btn" type="button" data-goto="inicio" aria-current="page">🏠 Inicio</button><button class="nav-btn" type="button" data-goto="demo">🎮 Demo del día</button><button class="nav-btn" type="button" data-goto="pantallas">📱 Pantallas</button><button class="nav-btn" type="button" data-goto="temporada">👹 Temporada y Boss</button><button class="nav-btn" type="button" data-goto="clases">🛡️ Clases</button><button class="nav-btn" type="button" data-goto="progresion">📈 Progresión</button><button class="nav-btn" type="button" data-goto="tematicas">🌍 Temáticas</button><button class="nav-btn" type="button" data-goto="grupos">👥 Grupos 2–8</button><button class="nav-btn" type="button" data-goto="dificultad">⚖️ Dificultad</button><button class="nav-btn" type="button" data-goto="reglas">📜 Reglas</button></div></nav>
 <main>
 <div class="page" id="page-inicio" data-title="Inicio">
 <header class="hero">
@@ -494,6 +619,7 @@
       <button class="index-card" type="button" data-goto="pantallas"><span class="ico">📱</span><h3>Pantallas</h3><p>Los seis mockups móviles: del raid del día a tu héroe.</p></button>
       <button class="index-card" type="button" data-goto="temporada"><span class="ico">👹</span><h3>Temporada y Boss</h3><p>Cuatro semanas, la última contra el Boss, y los minijuegos.</p></button>
       <button class="index-card" type="button" data-goto="clases"><span class="ico">🛡️</span><h3>Clases</h3><p>Roles, sinergias y cambio de clase por temporada.</p></button>
+      <button class="index-card" type="button" data-goto="progresion"><span class="ico">📈</span><h3>Progresión</h3><p>Dos monedas, árbol de habilidades, prueba de clases, reparto de XP y capítulos por temporadas.</p></button>
       <button class="index-card" type="button" data-goto="tematicas"><span class="ico">🌍</span><h3>Temáticas</h3><p>Mundos rotativos y bonus de afinidad.</p></button>
       <button class="index-card" type="button" data-goto="grupos"><span class="ico">👥</span><h3>Grupos 2–8</h3><p>Cómo escala todo según el tamaño del grupo.</p></button>
       <button class="index-card" type="button" data-goto="dificultad"><span class="ico">⚖️</span><h3>Dificultad</h3><p>Simulador: qué pasa si un héroe se dispara de nivel.</p></button>
@@ -898,7 +1024,296 @@
     </div>
     <div class="class-tabs" role="tablist" aria-label="Clases" id="classTabs"></div>
     <div class="card class-detail" id="classDetail"></div>
-    <p class="note"><b>Cambio de clase:</b> gratis al empezar cada temporada; a mitad de temporada, pagando moneda del juego, por si alguien se equivoca. El meta se renueva con cada Boss: si el nuevo es de hielo, el grupo se reorganiza con clases de fuego.</p>
+    <p class="note"><b>Cambio de clase:</b> gratis al empezar cada temporada; a mitad de temporada, pagando oro, por si alguien se equivoca. El meta se renueva con cada Boss: si el nuevo es de hielo, el grupo se reorganiza con clases de fuego. ¿Y una clase que aún no tienes? Se compra con oro —pero antes puedes <b>probarla gratis un día de raid</b>: está en la página <b>Progresión</b>.</p>
+  </section>
+</div>
+<div class="wrap"><div class="pager" data-pager></div></div>
+</div>
+<div class="page" id="page-progresion" data-title="Progresión" hidden>
+<div class="wrap">
+<!-- PROGRESIÓN: MONEDAS -->
+  <section>
+    <div class="sec-head">
+      <span class="tag">Progresión</span>
+      <h2>Dos monedas, y cada una manda en lo suyo</h2>
+      <p>Desbloquear clases y mejorar habilidades son dos deseos distintos, así que se pagan con dos monedas distintas. Así, ahorrar para una clase nueva nunca te deja sin mejorar la que ya juegas, y mejorar nunca te obliga a renunciar a probar otra.</p>
+    </div>
+    <div class="coins-grid">
+      <article class="coin-card gold">
+        <div class="coin-top"><span class="coin-ico" aria-hidden="true">🪙</span><div><h3>Oro</h3><span class="for">Para <b>clases nuevas</b> y <b>cosméticos</b></span></div></div>
+        <ul class="src-list">
+          <li>🎮 <b>Participación diaria:</b> entrar y jugar tus intentos ya paga.</li>
+          <li>🏆 <b>Derrotas del grupo:</b> bonus cuando el enemigo —o el Boss— cae.</li>
+          <li>🎯 <b>Hitos:</b> primera vez que completas una fase, una semana, una temporada.</li>
+          <li>🔥 <b>Racha:</b> días seguidos entrando, con perdón si un día fallas.</li>
+        </ul>
+        <p class="never">🚫 El oro nunca compra daño: ni intentos extra, ni boosts, ni esencias. Solo colección y aspecto.</p>
+      </article>
+      <article class="coin-card essence">
+        <div class="coin-top"><span class="coin-ico" aria-hidden="true">✨</span><div><h3>Esencias</h3><span class="for">Para el <b>árbol de habilidades</b> de tu clase</span></div></div>
+        <ul class="src-list">
+          <li>⚔️ <b>Jugar siempre da algo:</b> aunque el enemigo no caiga, tu intento cuenta.</li>
+          <li>🐢 <b>Bonus al rezagado:</b> quien va por detrás recibe más, para no descolgarse.</li>
+          <li>👹 <b>Fases del Boss:</b> cada fase superada en la semana final suelta un buen puñado.</li>
+        </ul>
+        <p class="never">🚫 Las esencias no se venden por dinero real ni se compran con oro: solo se ganan jugando.</p>
+      </article>
+    </div>
+    <div class="real-money"><span class="ico" aria-hidden="true">💶</span><p style="margin:0"><b>Dinero real: solo cosméticos.</b> Aspectos, efectos y adornos que se ven en la pantalla del grupo —nada que pegue más fuerte—. Quien paga se ve distinto; quien no, no juega peor.</p></div>
+  </section>
+
+<!-- PROGRESIÓN: ÁRBOL -->
+  <section>
+    <div class="sec-head">
+      <span class="tag">Árbol de habilidades</span>
+      <h2>Un árbol por clase, tres ramas, ninguna temporada da para todo</h2>
+      <p>Cada clase tiene su árbol con <b>tres ramas</b>: nodos pequeños que afinan números y uno o dos nodos grandes que <b>cambian cómo se juega la habilidad</b>. Las esencias de una temporada no alcanzan para maxearlo todo, así que cada uno construye su versión —y dos arqueros del mismo grupo pueden jugar muy distinto—. Pruébalo: tienes <b>12 esencias</b> de ejemplo; toca los nodos en orden para desbloquearlos y vuelve a tocarlos para deshacer.</p>
+    </div>
+    <div class="card">
+      <div class="tree-head">
+        <h3 style="font-size:1.3rem">🏹 Arquero · árbol de ejemplo</h3>
+        <span class="essence-pool" id="essencePool" aria-live="polite">✨ 12 esencias</span>
+      </div>
+      <div class="tree" id="skillTree">
+        <div class="branch precision">
+          <h4>🎯 Precisión</h4><p class="bdesc">Pegar donde duele</p>
+          <div class="nodes">
+            <button class="node" type="button" data-cost="1" aria-pressed="false"><span class="cost">1 ✨</span><b>Mirilla firme</b><span>+daño a los puntos débiles</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked" type="button" data-cost="2" aria-pressed="false"><span class="cost">2 ✨</span><b>Pulso de cazador</b><span>Los aciertos seguidos cargan el especial</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked" type="button" data-cost="3" aria-pressed="false"><span class="cost">3 ✨</span><b>Ojo de halcón</b><span>Los puntos débiles se quedan un poco más</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked capstone" type="button" data-cost="5" aria-pressed="false"><span class="cost">5 ✨</span><span class="cap-tag">Cambia la habilidad</span><b>Flecha perforante</b><span>El especial atraviesa y golpea dos veces</span></button>
+          </div>
+        </div>
+        <div class="branch speed">
+          <h4>⚡ Velocidad</h4><p class="bdesc">Más flechas, más aire</p>
+          <div class="nodes">
+            <button class="node" type="button" data-cost="1" aria-pressed="false"><span class="cost">1 ✨</span><b>Recarga rápida</b><span>Disparas un poco más seguido</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked" type="button" data-cost="2" aria-pressed="false"><span class="cost">2 ✨</span><b>Pies ligeros</b><span>Aguantas más en la esquiva antes de caer</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked" type="button" data-cost="3" aria-pressed="false"><span class="cost">3 ✨</span><b>Ritmo creciente</b><span>Cada 10 s sin caer, un poco más de daño</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked capstone" type="button" data-cost="5" aria-pressed="false"><span class="cost">5 ✨</span><span class="cap-tag">Cambia la habilidad</span><b>Lluvia de flechas</b><span>El especial se convierte en una salva continua</span></button>
+          </div>
+        </div>
+        <div class="branch support">
+          <h4>🤝 Apoyo</h4><p class="bdesc">Hacer mejores a los demás</p>
+          <div class="nodes">
+            <button class="node" type="button" data-cost="1" aria-pressed="false"><span class="cost">1 ✨</span><b>Marca del cazador</b><span>El enemigo marcado recibe +daño de todo el grupo</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked" type="button" data-cost="2" aria-pressed="false"><span class="cost">2 ✨</span><b>Flecha señalizadora</b><span>Tus boosts a un compañero duran un intento más</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked" type="button" data-cost="3" aria-pressed="false"><span class="cost">3 ✨</span><b>Red de seguridad</b><span>Si el rezagado cae pronto, recupera parte del daño</span></button>
+            <div class="link" aria-hidden="true"></div>
+            <button class="node locked capstone" type="button" data-cost="5" aria-pressed="false"><span class="cost">5 ✨</span><span class="cap-tag">Cambia la habilidad</span><b>Salva protectora</b><span>El especial da un escudo al compañero que menos pegó ayer</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="tree-note" id="treeNote" aria-live="polite"><b>Con 12 esencias no llegas a todo:</b> maxear una rama cuesta 11, así que toca elegir entre ser el arquero que remata, el que aguanta o el que sostiene al grupo.</p>
+      <p class="tree-note"><b>Respec sin castigo:</b> gratis entre temporadas y barato durante la temporada —equivocarse de rama no puede arruinarte el mes—. Y cada árbol lleva <b>nodos de apoyo</b> como los de la derecha: quien va rezagado en daño puede aportar marcando, protegiendo y boosteando, y seguir siendo imprescindible.</p>
+    </div>
+  </section>
+
+<!-- PROGRESIÓN: PRUEBA DE CLASES -->
+  <section>
+    <div class="sec-head">
+      <span class="tag">Prueba gratuita</span>
+      <h2>Antes de comprar una clase, juégala un día</h2>
+      <p>Nadie debería gastar su oro a ciegas. Cada clase que no tengas se puede <b>probar gratis durante un día de raid completo</b>, en el raid real con tu grupo.</p>
+    </div>
+    <div class="trial-flow">
+      <div class="step"><div class="n">1</div><h3>Eliges y entras</h3><p>La clase de prueba entra <b>a nivel igualado a la mediana del grupo</b> y con el árbol base: ni lastre ni ventaja, solo la sensación de jugarla.</p></div>
+      <div class="step"><div class="n">2</div><h3>Lo ganado se queda</h3><p>El oro, las esencias y la experiencia de ese día son tuyos aunque no la compres. Probar nunca sale a perder.</p></div>
+      <div class="step"><div class="n">3</div><h3>Y decides con datos</h3><p>Al terminar el día, oferta de compra con oro —con lo que has visto que pega en tus manos, no con una descripción—. Si no convence, a otra.</p></div>
+    </div>
+  </section>
+
+<!-- PROGRESIÓN: XP -->
+  <section>
+    <div class="sec-head">
+      <span class="tag">Experiencia · Decisión abierta</span>
+      <h2>¿Cómo se reparte la XP para subir de nivel?</h2>
+      <p>Hay tres caminos sobre la mesa. Cada uno crea una conversación distinta en el grupo —y un riesgo distinto de que alguien se sienta tratado injusto—.</p>
+    </div>
+    <div class="xp-grid">
+      <article class="xp-card">
+        <span class="ico" aria-hidden="true">🌅</span><h3>Diario automático</h3>
+        <p>Cada día, al cerrar el raid, la XP se reparte sola según el daño y la participación de cada uno.</p>
+        <ul>
+          <li class="pro">Feedback inmediato: juegas hoy, subes hoy.</li>
+          <li class="pro">Cero discusiones: nadie decide nada.</li>
+          <li class="con">Premia al que más pega y puede abrir brecha con el rezagado.</li>
+        </ul>
+        <div class="conflict"><div class="mrow"><span>Riesgo de conflicto</span><b>Bajo</b></div><div class="rbar"><i style="width:25%;background:var(--green)"></i></div></div>
+      </article>
+      <article class="xp-card">
+        <span class="ico" aria-hidden="true">🗓️</span><h3>Semanal por rendimiento</h3>
+        <p>La XP se acumula y se reparte al final de la semana según el rendimiento de los siete días.</p>
+        <ul>
+          <li class="pro">Un mal día no te hunde: cuenta la semana entera.</li>
+          <li class="pro">El reparto semanal es un ritual: «a ver cómo quedamos».</li>
+          <li class="con">La recompensa llega tarde y se siente desconectada del esfuerzo diario.</li>
+        </ul>
+        <div class="conflict"><div class="mrow"><span>Riesgo de conflicto</span><b>Medio</b></div><div class="rbar"><i style="width:50%;background:var(--amber)"></i></div></div>
+      </article>
+      <article class="xp-card">
+        <span class="ico" aria-hidden="true">🗳️</span><h3>Lo decide el grupo</h3>
+        <p>El grupo reparte la bolsa de XP como quiera: equilibrado entre todos o dando más a quien lo necesita —o a quien se lo ha ganado—.</p>
+        <ul>
+          <li class="pro">Es la opción más «Bossfall»: otra decisión hablada, como los boosts.</li>
+          <li class="pro">El grupo puede nivelar a quien va por detrás sin esperar al sistema.</li>
+          <li class="con">Si hay favoritos o un jugador dominante, el reparto puede doler.</li>
+        </ul>
+        <div class="conflict"><div class="mrow"><span>Riesgo de conflicto</span><b>Alto</b></div><div class="rbar"><i style="width:85%;background:var(--coral)"></i></div></div>
+      </article>
+    </div>
+
+    <div class="recommend">
+      <span class="rec-tag">Recomendación · Híbrido</span>
+      <h3>Suelo garantizado + bolsa que reparte el grupo</h3>
+      <p>Lo mejor de los tres caminos sin sus peores riesgos: nadie depende de la generosidad del grupo para progresar, pero el grupo conserva una decisión real cada día.</p>
+      <div class="rec-parts">
+        <div class="rec-part"><b>🌅 Suelo diario por jugar</b><span>Cada día, solo por entrar y jugar tus intentos, recibes una XP base garantizada. Progresar nunca depende de otros.</span></div>
+        <div class="rec-part"><b>🐢 Bonus al rezagado</b><span>Quien va por debajo de la mediana del grupo recibe XP extra automática, para que la brecha se cierre sola.</span></div>
+        <div class="rec-part"><b>🗳️ Bolsa extra del grupo</b><span>Además hay una bolsa diaria que el grupo reparte como quiera —equilibrada por defecto—. Si en 24 h nadie decide, se reparte sola a partes iguales.</span></div>
+        <div class="rec-part"><b>🧢 Tope con XP en reserva</b><span>Nadie supera cierto margen de niveles sobre la mediana del grupo; el exceso se guarda en reserva y se aplica cuando el grupo alcanza. Nadie se dispara ni arrastra la dificultad.</span></div>
+      </div>
+      <div class="open-badge"><span class="ico" aria-hidden="true">🤔</span><p style="margin:0"><b>Decisión final abierta.</b> El híbrido es la recomendación, pero queda por decidir: ¿bolsa diaria o semanal?, ¿cuánto pesa frente al suelo?, ¿el tope sobre la mediana es de 2 niveles o de 3? Se prueba con el grupo y se ajusta.</p></div>
+    </div>
+  </section>
+
+<!-- PROGRESIÓN: PERSISTENCIA Y CAPÍTULOS -->
+  <section>
+    <div class="sec-head">
+      <span class="tag">Temporadas y capítulos</span>
+      <h2>Quedarse tiene premio; llegar tarde, ningún castigo</h2>
+      <p>Jugar temporada tras temporada da <b>recompensas crecientes de colección</b> —nunca poder—. El veterano se reconoce de un vistazo en la pantalla del grupo, pero quien se incorpora tarde pega igual de fuerte desde su primer día.</p>
+    </div>
+    <div class="grid5" style="margin-bottom:18px">
+      <div class="mini"><span class="ico">🖼️</span><h3>Marcos de veterano</h3><p>El marco de tu avatar evoluciona con cada temporada completada: de madera a dorado, y de ahí a lo que venga.</p><div class="who">Se ve, no se pega</div></div>
+      <div class="mini"><span class="ico">🏷️</span><h3>Títulos</h3><p>«Rematador del Gólem», «El que nunca falta un martes»… títulos que cuentan tu historia en el grupo.</p><div class="who">Se luce en el chat</div></div>
+      <div class="mini"><span class="ico">👕</span><h3>Skins de temporada</h3><p>Aspectos de cada temporada y capítulo que se ganan cuando tu grupo los vive —empiece cuando empiece—. Sin caducidad: el viaje es el mismo para todos.</p><div class="who">Colección, no ventaja</div></div>
+      <div class="mini"><span class="ico">📖</span><h3>Registro de Bosses</h3><p>Tu álbum de Bosses caídos, con la fecha, el grupo y quién dio el golpe final. La memoria del squad.</p><div class="who">Historial permanente</div></div>
+    </div>
+
+    <div class="card">
+      <div class="tree-head">
+        <h3 style="font-size:1.3rem">🗺️ Capítulos: el mundo avanza cada 3–4 temporadas</h3>
+      </div>
+      <p style="color:var(--muted);margin:0 0 18px;max-width:72ch">Cada capítulo es un salto mayor: <b style="color:var(--ink)">temática propia, enemigos y Boss nuevos, escenario distinto y desbloqueos permanentes</b> que se quedan para siempre. Ejemplo de línea de capítulos:</p>
+      <div class="chapter-line">
+        <article class="chapter">
+          <span class="chap-tag">Capítulo I · Completado</span>
+          <h3>🌲 El bosque que despierta</h3>
+          <p>Donde empezó todo: gólems, bestias y el primer Boss del grupo.</p>
+          <div class="season-chips"><span class="done">T1 ✓</span><span class="done">T2 ✓</span><span class="done">T3 ✓</span></div>
+          <ul class="unlocks"><li>Escenario del bosque</li><li>Clase desbloqueada del capítulo</li><li>Registro: 3 Bosses caídos</li></ul>
+        </article>
+        <article class="chapter now">
+          <span class="chap-tag">Capítulo II · En curso</span>
+          <h3>🌋 La forja hundida</h3>
+          <p>Temática de fuego, enemigos de lava y un Boss que se refuerza por fases.</p>
+          <div class="season-chips"><span class="done">T4 ✓</span><span class="current">T5 · hoy</span><span>T6</span><span>T7</span></div>
+          <ul class="unlocks"><li>Escenario de la forja</li><li>Enemigos y Boss propios</li><li>Desbloqueo permanente al cerrarlo</li></ul>
+        </article>
+        <article class="chapter">
+          <span class="chap-tag">Capítulo III · Por venir</span>
+          <h3>❄️ El reino bajo el hielo</h3>
+          <p>El siguiente salto del mundo, cuando el grupo cierre la forja.</p>
+          <div class="season-chips"><span>T8</span><span>T9</span><span>T10</span></div>
+          <ul class="unlocks"><li>Nueva temática mayor</li><li>Nuevo escenario y Boss</li><li>Nuevos desbloqueos permanentes</li></ul>
+        </article>
+      </div>
+      <p class="tree-note"><b>¿Llegas tarde a un grupo avanzado?</b> Entras directamente en el <b>capítulo actual de tu grupo</b>, con el nivel igualado, sin tener que recuperar los anteriores para poder jugar con ellos. Rejugar capítulos pasados es <b>opcional</b>, por cosméticos e historia: nadie se queda fuera de la conversación por haberse incorporado en la T5.</p>
+    </div>
+
+    <div class="recommend" style="margin-top:20px">
+      <span class="rec-tag">Matiz clave · Sin calendario global</span>
+      <h3>La temporada es de tu equipo, no del juego</h3>
+      <p>La temporada y el capítulo dependen del <b>recorrido del grupo desde que se crea</b>, no de una fecha global. Cada equipo vive su temporada 1 y su primer Boss cuando le toca: <b>sin FOMO y sin contenido caducado</b>. Quien empieza dentro de un año estrena exactamente el mismo viaje, y si un grupo para un mes, su temporada simplemente le espera donde la dejó.</p>
+      <div class="keep-grid">
+        <article class="keep-card reset">
+          <h3>🌍 Temporadas globales</h3>
+          <p class="sub">El modelo habitual, y el que aquí se evita.</p>
+          <ul class="keep-list">
+            <li><b>⏰ FOMO permanente</b><span>Si no estás esta semana, pierdes la recompensa para siempre.</span></li>
+            <li><b>🚪 Contenido caducado</b><span>Quien llega tarde se pierde capítulos enteros de la historia.</span></li>
+            <li><b>📅 El calendario manda</b><span>Vacaciones, exámenes o un mes malo rompen la temporada del grupo.</span></li>
+          </ul>
+        </article>
+        <article class="keep-card keep">
+          <h3>👥 Recorrido de tu equipo</h3>
+          <p class="sub">La progresión personalizada de Bossfall Squad.</p>
+          <ul class="keep-list">
+            <li><b>🎬 Mismo viaje para todos</b><span>Empieces hoy o dentro de un año: temporada 1, primer Boss y mismos desbloqueos.</span></li>
+            <li><b>⏸️ Pausa sin castigo</b><span>El grupo para un mes y retoma su temporada justo donde estaba.</span></li>
+            <li><b>🤝 Nadie llega «tarde»</b><span>No hay nada que perderse: el contenido espera a que tu grupo lo viva.</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="rec-parts" style="margin-top:16px">
+        <div class="rec-part"><b>🆕 Grupo que empieza dentro de un año</b><span>Estrena el Capítulo I y su temporada 1 como el primer día del juego. Nada caducó mientras tanto.</span></div>
+        <div class="rec-part"><b>⏸️ Grupo que para un mes</b><span>Su temporada y su Boss le esperan. Al volver, se sigue donde se dejó, sin penalización.</span></div>
+        <div class="rec-part"><b>🚪 Jugador que entra en un grupo avanzado</b><span>Entra en el capítulo actual del grupo con nivel igualado; rejugar los anteriores es opcional, por cosméticos e historia.</span></div>
+        <div class="rec-part"><b>♻️ Grupo nuevo con veteranos</b><span>Empieza en el capítulo 1 como cualquier equipo; los veteranos conservan clases y cosméticos de cuenta, pero con el nivel de temporada igualado al resto.</span></div>
+      </div>
+    </div>
+  </section>
+
+<!-- PROGRESIÓN: QUÉ SE CONSERVA -->
+  <section>
+    <div class="sec-head">
+      <span class="tag">Entre temporadas</span>
+      <h2>Qué se conserva y qué se iguala</h2>
+      <p>Al empezar una temporada nueva, tu colección y tu historia siguen contigo; lo que se iguala es solo la fuerza de esa temporada, para que el grupo vuelva a crecer junto.</p>
+    </div>
+    <div class="keep-grid">
+      <article class="keep-card keep">
+        <h3>✅ Se conserva</h3>
+        <p class="sub">Tu progreso permanente, temporada tras temporada.</p>
+        <ul class="keep-list">
+          <li><b>🛡️ Clases desbloqueadas</b><span>Las que compraste con oro —o probaste y te quedaste— son tuyas para siempre.</span></li>
+          <li><b>👕 Cosméticos y colección</b><span>Skins, marcos de veterano y títulos: el premio de haber estado.</span></li>
+          <li><b>🪙 Oro y ✨ esencias, con tope suave</b><span>Se guarda lo ahorrado hasta un tope generoso; el exceso se convierte en cosméticos o colección, nunca se pierde en silencio.</span></li>
+          <li><b>📖 Historial y registro de Bosses</b><span>Temporadas jugadas, Bosses caídos y golpes finales.</span></li>
+          <li><b>⭐ Nivel de cuenta</b><span>El progreso de largo plazo: crece con capítulos y temporadas, y solo desbloquea colección.</span></li>
+        </ul>
+      </article>
+      <article class="keep-card reset">
+        <h3>↺ Se iguala o se resetea</h3>
+        <p class="sub">La fuerza de la temporada, para crecer juntos otra vez.</p>
+        <ul class="keep-list">
+          <li><b>📈 Nivel de héroe de temporada</b><span>Todos empiezan la temporada al mismo nivel y suben con la XP de esa temporada.</span></li>
+          <li><b>🌳 Árbol de habilidades</b><span>Respec gratis al cambiar de temporada: reasignas tus esencias y pruebas otra build.</span></li>
+          <li><b>🌍 Afinidad temática</b><span>Cambia con la temática de la nueva temporada —y con el capítulo, si toca salto—: la alineación se debate otra vez.</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="return-card" style="margin-top:18px">
+      <span class="ico" aria-hidden="true">💌</span>
+      <div>
+        <h3>Faltar una temporada no se castiga</h3>
+        <p>Si la vida te aparta un mes —o tres—, al volver entras con el <b>nivel igualado al grupo</b> y un <b>bonus de reenganche</b> de oro y esencias para ponerte al día sin farmear. Tu colección, tus clases y tu registro te están esperando tal como los dejaste: el grupo te echa de menos, el juego no te pasa factura.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- PROGRESIÓN: ENCAJE -->
+  <section>
+    <div class="sec-head">
+      <span class="tag">El encaje</span>
+      <h2>Cada moneda, su escala de tiempo</h2>
+      <p>Todo el sistema se resume en cuatro horizontes: lo que decides hoy, lo que construyes este mes y lo que cuentas dentro de un año.</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fit"><span class="ico" aria-hidden="true">🪙</span><h3>Oro</h3><span class="scope" style="color:var(--amber)">Permanente</span><p>Clases y cosméticos que se quedan para siempre. Ahorrar tiene sentido a largo plazo.</p><div class="scope-bar"><i style="width:100%;background:var(--amber)"></i></div></div>
+      <div class="fit"><span class="ico" aria-hidden="true">✨</span><h3>Esencias</h3><span class="scope" style="color:var(--violet)">Árbol de temporada</span><p>La build de este mes: se reasignan con respec gratis al cambiar de temporada.</p><div class="scope-bar"><i style="width:45%;background:var(--violet)"></i></div></div>
+      <div class="fit"><span class="ico" aria-hidden="true">📈</span><h3>XP</h3><span class="scope" style="color:var(--teal)">Héroe de temporada</span><p>El nivel con el que pegas esta temporada, igualado al empezar la siguiente.</p><div class="scope-bar"><i style="width:45%;background:var(--teal)"></i></div></div>
+      <div class="fit"><span class="ico" aria-hidden="true">⭐</span><h3>Cuenta y capítulos</h3><span class="scope" style="color:var(--pink)">Largo plazo</span><p>Nivel de cuenta, capítulos del mundo y registro de Bosses: tu historia en el juego.</p><div class="scope-bar"><i style="width:100%;background:var(--pink)"></i></div></div>
+    </div>
   </section>
 </div>
 <div class="wrap"><div class="pager" data-pager></div></div>
@@ -993,7 +1408,8 @@
         <li><b>¿Qué pasa si un día no cae?</b> ¿El enemigo escapa sin recompensa, o se queda debilitado al día siguiente?</li>
         <li><b>¿Y si el grupo cambia a mitad de temporada?</b> Rango decidido: de 2 a 8. Queda por ver qué pasa si alguien entra o abandona a mitad de mes: ¿la vida del Boss se recalcula ese mismo día o al empezar la semana siguiente?</li>
         <li><b>¿Cuántas acciones de apoyo?</b> La mitad del grupo al día —1 en un dúo, 3 con cinco, 4 con ocho— obliga a elegir; ¿la reserva de «diarias + 2» es suficiente para la semana del Boss, o debería caducar todo a medianoche para forzar el uso diario?</li>
-        <li><b>¿Monetización?</b> El tercer intento con anuncio ya está decidido; queda por ver si hay cosméticos, pase de temporada o quitar los anuncios pagando, sin tocar el equilibrio del grupo.</li>
+        <li><b>¿Monetización?</b> Decidido: dinero real solo para cosméticos, y el tercer intento con anuncio. Queda por ver si hay pase de temporada o quitar los anuncios pagando, sin tocar el equilibrio del grupo.</li>
+        <li><b>¿Reparto de XP?</b> Recomendado el híbrido —suelo diario por jugar, bonus al rezagado, bolsa que reparte el grupo y tope sobre la mediana con XP en reserva—, pero la decisión final está abierta: ver la página <b>Progresión</b>.</li>
       </ul>
     </div>
   </section>
@@ -1447,6 +1863,56 @@
     });
   });
   updateSim();
+
+  /* ============ ÁRBOL DE HABILIDADES (EJEMPLO) ============ */
+  var ESSENCES = 12;
+  var poolEl = $("essencePool"), treeNote = $("treeNote");
+  var branches = Array.prototype.slice.call(document.querySelectorAll("#skillTree .branch"));
+  function spentEssences(){
+    var total = 0;
+    branches.forEach(function(br){
+      Array.prototype.forEach.call(br.querySelectorAll(".node.unlocked"), function(n){
+        total += parseInt(n.getAttribute("data-cost"), 10);
+      });
+    });
+    return total;
+  }
+  function refreshTree(){
+    var left = ESSENCES - spentEssences();
+    poolEl.textContent = "✨ " + left + (left === 1 ? " esencia" : " esencias");
+    branches.forEach(function(br){
+      var nodes = Array.prototype.slice.call(br.querySelectorAll(".node"));
+      nodes.forEach(function(n, i){
+        var prevOk = i === 0 || nodes[i-1].classList.contains("unlocked");
+        var affordable = parseInt(n.getAttribute("data-cost"), 10) <= left;
+        var isUnlocked = n.classList.contains("unlocked");
+        n.classList.toggle("locked", !isUnlocked && (!prevOk || !affordable));
+        n.setAttribute("aria-pressed", isUnlocked ? "true" : "false");
+      });
+    });
+    if (left === 0){
+      treeNote.innerHTML = "<b>Sin esencias:</b> y aún quedan ramas enteras por tocar. Esa es la decisión de cada temporada — y el respec entre temporadas permite probar otra build.";
+    } else if (spentEssences() > 0){
+      treeNote.innerHTML = "<b>Te quedan " + left + " esencias.</b> ¿Profundizas en una rama hasta el nodo que cambia la habilidad, o repartes y te quedas en la superficie de las tres?";
+    } else {
+      treeNote.innerHTML = "<b>Con 12 esencias no llegas a todo:</b> maxear una rama cuesta 11, así que toca elegir entre ser el arquero que remata, el que aguanta o el que sostiene al grupo.";
+    }
+  }
+  branches.forEach(function(br){
+    var nodes = Array.prototype.slice.call(br.querySelectorAll(".node"));
+    nodes.forEach(function(n, i){
+      n.addEventListener("click", function(){
+        if (n.classList.contains("unlocked")){
+          /* Deshacer: también caen los nodos posteriores de la rama */
+          for (var j = i; j < nodes.length; j++) nodes[j].classList.remove("unlocked");
+        } else if (!n.classList.contains("locked")){
+          n.classList.add("unlocked");
+        }
+        refreshTree();
+      });
+    });
+  });
+  refreshTree();
 })();
 </script>
 
